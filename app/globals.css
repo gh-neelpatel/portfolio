@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-mono: var(--font-jetbrains);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-instrument-serif);
+}
+
+:root {
+  --bg: #f7f5f0;
+  --bg-elevated: #ffffff;
+  --bg-sunken: #f1ede5;
+  --ink: #1c1814;
+  --ink-soft: #4a3f37;
+  --ink-mute: #7a6b5d;
+  --ink-faint: #b8a896;
+  --line: #ead8c4;
+  --line-soft: #f0e2d2;
+  --accent: #bc4f2c;
+  --accent-2: #d56e4a;
+  --accent-soft: #f5cdb3;
+  --accent-faint: #fde6d6;
+  --shadow: 0 8px 28px -14px rgba(28, 24, 20, 0.18);
+  --shadow-lg: 0 16px 40px -20px rgba(28, 24, 20, 0.22);
+}
+
+.dark {
+  --bg: #0f0a08;
+  --bg-elevated: #1a1410;
+  --bg-sunken: #0a0604;
+  --ink: #ede4d8;
+  --ink-soft: #c0b4a4;
+  --ink-mute: #8a7e6e;
+  --ink-faint: #5a4e42;
+  --line: #2a1f17;
+  --line-soft: #1c140e;
+  --accent: #e88858;
+  --accent-2: #f5a78a;
+  --accent-soft: #5c2818;
+  --accent-faint: #2a1a10;
+  --shadow: 0 8px 28px -14px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: -1px -1px;
+  opacity: 0.5;
+}
+
+.bg-grid-fade {
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
+}
+
+.highlight-marker {
+  background-image: linear-gradient(120deg, var(--accent-soft) 0%, var(--accent-soft) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 40%;
+  background-position: 0 78%;
+  padding: 0 0.08em;
+}
+
+.nav-underline {
+  position: relative;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -2px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-underline.is-inactive::after {
+  transform: scaleX(0);
+}
+
+@media (hover: hover) {
+  .nav-underline.is-inactive:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (hover: none) {
+  a,
+  button {
+    min-height: 44px;
+  }
+}
+
+/* Cmd-K overlay */
+.cmdk-backdrop {
+  background: color-mix(in oklab, var(--bg) 60%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Pulse animation reused for token in agent widget */
+@keyframes drift-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
