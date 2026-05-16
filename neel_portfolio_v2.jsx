@@ -298,7 +298,7 @@ export default function Portfolio() {
             <div className="md:col-span-8 space-y-5 sm:space-y-6 text-[14px] sm:text-[15px] leading-[1.75] text-[#a8a59e] max-w-[58ch]">
               <p>
                 I'm finishing an M.S. in Artificial Intelligence at Drexel
-                (<span className="text-[#e8e6e1]">3.97/4.00</span>, graduating Spring 2026),
+                (<span className="text-[#e8e6e1]">3.97/4.0 GPA</span>, graduating Spring 2026),
                 and shipping production agentic ai for the U.S. arm of Boehringer
                 Ingelheim. Before that I spent a year at Matrix Comsec writing
                 C++ and Python for telecom systems on Linux, the kind of work
